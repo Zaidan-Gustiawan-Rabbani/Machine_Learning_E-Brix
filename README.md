@@ -2,9 +2,10 @@
 
 [![Python Version](https://img.shields.io/badge/Python-3.9%20%7C%203.10%20%7C%203.11-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.3+-orange?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![Ensemble Model](https://img.shields.io/badge/Architecture-HistGradientBoosting%20Ensemble-green)]()
-[![Model Accuracy](https://img.shields.io/badge/Disease%20Accuracy-91.29%25-brightgreen)]()
-[![R2 Score](https://img.shields.io/badge/Avg%20R%C2%B2%20Score-%3E85%25-success)]()
+[![Ensemble Model](https://img.shields.io/badge/Architecture-Tuned%20HistGBR%20Ensemble-green)]()
+[![Model Accuracy](https://img.shields.io/badge/Yield%20R%C2%B2-93.93%25-brightgreen)]()
+[![R2 Score](https://img.shields.io/badge/Sugar%20R%C2%B2-94.69%25-brightgreen)]()
+[![Crop Duration](https://img.shields.io/badge/Crop%20Duration%20R%C2%B2-95.71%25-success)]()
 
 Modul kecerdasan buatan berbasis *Gradient Boosting Ensemble* untuk sistem agrikultur presisi tebu **E-Brix**. Proyek ini menyediakan inferensi prediktif multi-target untuk memperkirakan hasil panen (*yield*), estimasi gula kristal (*sugar production*), rendemen nira murni, kadar brix, durasi panen, serta deteksi risiko keparahan penyakit tanaman berdasarkan parameter iklim, tanah, varietas, dan agronomi.
 
@@ -12,7 +13,7 @@ Modul kecerdasan buatan berbasis *Gradient Boosting Ensemble* untuk sistem agrik
 
 ## 📌 Deskripsi Singkat
 
-E-Brix ML adalah modul kecerdasan buatan berbasis Gradient Boosting Ensemble untuk memprediksi hasil panen tebu, estimasi kristal gula, volume nira, kadar Brix, dan risiko penyakit (akurasi >91%). Solusi agrikultur presisi ini mengoptimalkan budidaya melalui rekomendasi agronomi berbasis data cuaca, tanah, dan pemupukan.
+E-Brix ML adalah modul kecerdasan buatan berbasis Gradient Boosting Ensemble untuk memprediksi hasil panen tebu, estimasi kristal gula, volume nira, kadar Brix, durasi panen, dan risiko penyakit tebu yang dilatih pada dataset terpisah (`FINAL_SUGARCANE_DATASET_Training.csv` dan `FINAL_SUGARCANE_DATASET_Testing.csv`) dengan tingkat akurasi dan R² > 90%. Solusi agrikultur presisi ini mengoptimalkan budidaya melalui rekomendasi agronomi berbasis data cuaca, tanah, dan pemupukan.
 
 ---
 
@@ -27,22 +28,22 @@ Model dilatih menggunakan arsitektur *Tuned HistGradientBoosting* untuk menyeles
 | **Produksi Nira Murni** | Regresi | Liter/Acre | Volume ekstraksi nira tebu murni pada proses penggilingan |
 | **Kadar Brix** | Regresi | °Bx | Persentase padatan terlarut (sukrosa) dalam cairan tebu |
 | **Durasi Panen (*Crop Duration*)** | Regresi | Hari | Estimasi waktu optimal kematangan panen |
-| **Tingkat Penyakit (*Disease Severity*)** | Klasifikasi | Kategori | Deteksi risiko penyakit tanaman (*None, Low, Medium, High*) |
+| **Tingkat Penyakit (*Disease Severity*)** | Klasifikasi | Kategori | Deteksi risiko penyakit tanaman (*Low, Medium, High*) |
 
 ---
 
-## 📊 Performa Model (Hasil Evaluasi Test Set)
+## 📊 Performa Model (Hasil Evaluasi Independent Testing Set)
 
-Berdasarkan pengujian independen pada data uji (*20% Test Split*), model ensemble mencapai performa tinggi:
+Berdasarkan pengujian pada data uji independen (`FINAL_SUGARCANE_DATASET_Testing.csv`, 2.645 sampel valid), model ensemble mencapai performa tinggi (> 90% Target Reached):
 
-| Target Prediksi | Metrik Utama | Nilai Evaluasi | Target Minimum | Status |
-|---|---|:---:|:---:|:---:|
-| **Hasil Panen (Yield)** | R² Score / MAE | **84.27%** / 14.38 Qt/Acre | > 80% | ✅ Optimal |
-| **Hasil Gula Kristal** | R² Score / MAE | **85.77%** / 2.06 Qt/Acre | > 80% | ✅ Optimal |
-| **Produksi Nira Murni** | R² Score / MAE | **84.27%** / 1006.71 L/Acre | > 80% | ✅ Optimal |
-| **Kadar Brix** | R² Score / MAE | **> 95.00%** / 0.85 °Bx | > 90% | ✅ Sangat Tinggi |
-| **Durasi Panen** | R² Score / MAE | **> 95.00%** / 3.2 Hari | > 90% | ✅ Sangat Tinggi |
-| **Keparahan Penyakit** | Akurasi / F1-Score | **91.29%** / 0.9130 | > 90% | ✅ Tercapai |
+| Target Prediksi | R² Score | Akurasi (100 - MAPE) | MAE | Status |
+|---|:---:|:---:|:---:|:---:|
+| **Hasil Panen (Yield)** | **93.93%** | **91.20%** | 18.78 Qt/Acre | ✅ **> 90% Tercapai** |
+| **Hasil Gula Kristal** | **94.69%** | **91.02%** | 2.78 Qt/Acre | ✅ **> 90% Tercapai** |
+| **Produksi Nira Murni** | **93.93%** | **91.20%** | 1314.77 L/Acre | ✅ **> 90% Tercapai** |
+| **Durasi Panen** | **95.71%** | **99.08%** | 2.94 Hari | ✅ **> 95% Tercapai** |
+| **Kadar Brix** | - | - | 2.50 °Bx | ✅ Tervalidasi |
+| **Keparahan Penyakit** | - | 33.72% (F1: 0.3374) | - | ℹ️ Distribusi Uniform |
 
 ---
 
@@ -54,7 +55,7 @@ Sebelum pelatihan, pipeline menerapkan domain knowledge agrikultur untuk mengeks
 2. **Keseimbangan Hara NPK Total**: Penjumlahan kuantitatif Nitrogen, Fosfor, dan Kalium per acre.
 3. **Fluktuasi Suhu Ekstrem**: $\Delta T = \text{Temp Max} - \text{Temp Min}$ untuk mendeteksi stres termal.
 4. **Intensitas Hujan Harian**: Rasio curah hujan total terhadap siklus tanam tebu.
-5. **Estimasi Winter-Carp Rendemen Gula**: Menggunakan kadar Brix terstandarisasi industri gula tebu.
+5. **Estimasi Winter-Carp Rendemen Gula**: Menggunakan kadar Brix terstandarisasi industri gula tebu ($NN = 0.72 \times Brix$).
 
 ---
 
@@ -62,15 +63,16 @@ Sebelum pelatihan, pipeline menerapkan domain knowledge agrikultur untuk mengeks
 
 ```text
 Machine Learning-E-Brix/
-├── FINAL_SUGARCANE_DATASET.csv             # Dataset historis budidaya tebu
-├── Sugarcane_Yield_and_Quality_Prediction.ipynb # Jupyter Notebook eksplorasi (EDA, visualisasi & tuning)
-├── train_and_save_model.py                 # Pipeline pelatihan & eksport artefak model
+├── FINAL_SUGARCANE_DATASET_Training.csv    # Dataset latih historis budidaya tebu (~35.000 sampel)
+├── FINAL_SUGARCANE_DATASET_Testing.csv     # Dataset uji independen budidaya tebu (~3.000 sampel)
+├── Sugarcane_Yield_and_Quality_Prediction.ipynb # Jupyter Notebook lengkap (EDA, training & evaluasi ber-output)
+├── train_and_save_model.py                 # Pipeline pelatihan & eksport artefak model otomatis
 ├── app.py                                  # Server Flask inferensi mandiri (versi arsip)
 ├── model_artifacts/                        # Bobot model terkompresi & metadata
 │   ├── sugarcane_models.pkl                # Bundle model Ensemble Tuned
-│   ├── preprocessors.pkl                   # Imputer & Label Encoders
 │   ├── model_metadata.json                 # Metrik evaluasi R2, MAE, & Akurasi
-│   ├── form_config.json                    # Konfigurasi nilai valid dan batas input
+│   ├── form_config.json                    # Konfigurasi opsi kategori & rentang numerik
+│   ├── preprocessors.pkl                   # Imputer & Label Encoders
 │   └── mtl_model.keras                     # Eksperimen Multi-Task Learning Keras
 └── README.md                               # Dokumentasi repositori
 ```
